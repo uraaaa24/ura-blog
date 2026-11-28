@@ -41,4 +41,18 @@ describe('PostList', () => {
 
     expect(screen.getByRole('link', { name: /Testing post.*Read/ })).toBeInTheDocument()
   })
+
+  it('shows the excerpt under the title when there is one', () => {
+    render(<PostList posts={[{ ...post, excerpt: 'A short summary' }]} />)
+
+    expect(screen.getByText('A short summary')).toBeInTheDocument()
+  })
+
+  it('renders titles as h3 by default and as h2 when requested', () => {
+    const { rerender } = render(<PostList posts={[post]} />)
+    expect(screen.getByRole('heading', { level: 3, name: 'Testing post' })).toBeInTheDocument()
+
+    rerender(<PostList posts={[post]} headingLevel="h2" />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Testing post' })).toBeInTheDocument()
+  })
 })

@@ -15,6 +15,7 @@ const DevProjectList = () => {
           <ListItem
             href={project.href}
             title={project.title}
+            headingLevel="h2"
             thumbnail={project.thumbnail}
             thumbnailFit="cover"
             isRead={readProjectKeys.has(project.id)}

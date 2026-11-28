@@ -28,7 +28,7 @@ const PostsPageContent = ({ posts }: PostsPageContentProps) => {
           <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search posts" />
         }
       />
-      <PostList posts={filteredPosts} />
+      <PostList posts={filteredPosts} headingLevel="h2" />
       {filteredPosts.length === 0 && (
         <p className="py-10 text-center text-sm text-gray-500 dark:text-gray-400">
           No posts found.
