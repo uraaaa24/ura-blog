@@ -20,6 +20,7 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
@@ -41,10 +42,6 @@ nvim.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Obsidian
-.obsidian/
-
 
 # Obsidian
 .obsidian/
