@@ -34,7 +34,6 @@ describe('markdownRewritePath', () => {
     ['/posts/weakmap', '/agent-markdown/posts/weakmap'],
     ['/about', undefined],
     ['/dev', undefined],
-    ['/dev/crossy-road', undefined],
     ['/missing-page', '/agent-markdown/missing-page'],
     ['/posts/a/b', '/agent-markdown/posts/a/b']
   ])('%s -> %s', (pathname, expected) => {

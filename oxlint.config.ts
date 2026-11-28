@@ -57,7 +57,6 @@ export default defineConfig({
     featureBoundary('books'),
     featureBoundary('dev'),
     featureBoundary('about'),
-    featureBoundary('crossing-game'),
     {
       files: [
         'src/components/**',

@@ -8,6 +8,10 @@ import ListItem from '@/components/ui/list-item'
 const DevProjectList = () => {
   const readProjectKeys = useReadDevProjectKeys()
 
+  if (devProjects.length === 0) {
+    return <p className="text-gray-600 dark:text-gray-400">No projects yet.</p>
+  }
+
   return (
     <List>
       {devProjects.map((project) => (
