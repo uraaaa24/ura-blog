@@ -1,6 +1,7 @@
 import { cache } from 'react'
 
 import type { ZennPostSummary } from '../types'
+import { formatDate } from '@/lib/date-utils'
 
 export type ZennRSSItem = {
   title: string
@@ -12,13 +13,6 @@ export type ZennRSSItem = {
 type ZennRSSFeed = {
   items: ZennRSSItem[]
 }
-
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC',
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric'
-})
 
 const parseRSSXML = (xmlText: string): ZennRSSFeed => {
   const itemBlocks = xmlText.match(/<item\b[^>]*>[\s\S]*?<\/item>/g) ?? []
@@ -42,7 +36,7 @@ const parseRSSXML = (xmlText: string): ZennRSSFeed => {
 
 export const toZennPostSummary = (item: ZennRSSItem): ZennPostSummary => {
   const publishedAt = item.pubDate ? new Date(item.pubDate) : new Date()
-  const formattedDate = dateFormatter.format(publishedAt)
+  const formattedDate = formatDate(publishedAt, { year: 'numeric', month: 'short', day: 'numeric' })
 
   return {
     source: 'zenn',
