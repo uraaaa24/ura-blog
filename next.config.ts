@@ -57,8 +57,7 @@ const nextConfig: NextConfig = {
         hostname: 'www.perfectdailygrind.com'
       }
     ]
-  },
-  transpilePackages: ['three']
+  }
 }
 
 export default nextConfig
