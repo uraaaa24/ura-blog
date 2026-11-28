@@ -25,7 +25,7 @@ describe('SocialLinks', () => {
 
     expect(githubLink).toHaveAttribute('href', 'https://github.com/uraaaa24')
     expect(zennLink).toHaveAttribute('href', 'https://zenn.dev/uraaaa24')
-    expect(twitterLink).toHaveAttribute('href', 'https://twitter.com/____gana24')
+    expect(twitterLink).toHaveAttribute('href', 'https://twitter.com/____ura24')
   })
 
   it('opens links in new tab', () => {

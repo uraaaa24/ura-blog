@@ -21,7 +21,7 @@ describe('SOCIAL_LINKS', () => {
     })
 
     expect(x).toMatchObject({
-      href: 'https://twitter.com/____gana24',
+      href: 'https://twitter.com/____ura24',
       src: '/x.svg',
       alt: 'X(Twitter)'
     })
