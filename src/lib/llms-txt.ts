@@ -58,6 +58,13 @@ ${recentPosts}
 - Content: Markdown with frontmatter
 - Features: Dark mode, RSS feed, Search
 
+# API
+
+- API docs: ${BASE_URL}/docs/api.md
+- OpenAPI: ${BASE_URL}/openapi.json
+- Article list (JSON): ${BASE_URL}/articles.json
+- Markdown: send \`Accept: text/markdown\` to ${BASE_URL}/, ${BASE_URL}/posts, or ${BASE_URL}/posts/{slug}
+
 # Feeds
 
 - RSS: ${BASE_URL}/feed.xml
