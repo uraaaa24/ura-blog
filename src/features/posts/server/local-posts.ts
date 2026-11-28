@@ -11,41 +11,44 @@ import {
   getFrontmatterStringArray,
   parseFrontmatter
 } from '@/lib/frontmatter'
+import type { FrontmatterData } from '@/lib/frontmatter'
 import { generateToc } from '@/lib/toc'
-
-const createLocalPostHref = (slug: string): `/posts/${string}` => `/posts/${slug}`
 
 const isVisiblePost = (published: unknown): boolean =>
   published === true || (process.env.NODE_ENV === 'development' && published === false)
+
+/** frontmatterから一覧・詳細で共通の記事情報を作る。 */
+const toLocalPostSummary = (
+  slug: string,
+  data: FrontmatterData,
+  month: 'short' | 'long'
+): LocalPostSummary => {
+  const date = getFrontmatterString(data, 'date')
+  const parsedDate = toValidDate(date)
+  const updatedDate = toValidDate(getFrontmatterString(data, 'updated'))
+
+  return {
+    source: 'local',
+    slug,
+    href: `/posts/${slug}`,
+    isDraft: data.published === false,
+    title: normalizeTitle(getFrontmatterString(data, 'title'), slug),
+    thumbnail: extractImageSrc(getFrontmatterString(data, 'thumbnail')),
+    publishedAt: parsedDate ? parsedDate.toISOString() : date,
+    updatedAt: updatedDate?.toISOString(),
+    formattedDate: parsedDate
+      ? formatDate(parsedDate, { year: 'numeric', month, day: 'numeric' })
+      : date,
+    excerpt: getFrontmatterString(data, 'excerpt'),
+    tags: getFrontmatterStringArray(data, 'tags')
+  }
+}
 
 /** 公開記事と、開発時のみ下書きを一覧表示用データとして返す。 */
 export const getLocalPosts = cache(async (): Promise<LocalPostSummary[]> => {
   const posts = getLocalPostFiles().flatMap(({ slug, fullPath }) => {
     const { data } = parseFrontmatter(fs.readFileSync(fullPath, 'utf8'))
-
-    if (!isVisiblePost(data.published)) return []
-
-    const date = getFrontmatterString(data, 'date')
-    const parsedDate = toValidDate(date)
-    const updatedDate = toValidDate(getFrontmatterString(data, 'updated'))
-
-    return [
-      {
-        source: 'local' as const,
-        slug,
-        href: createLocalPostHref(slug),
-        isDraft: data.published === false,
-        title: normalizeTitle(getFrontmatterString(data, 'title'), slug),
-        thumbnail: extractImageSrc(getFrontmatterString(data, 'thumbnail')),
-        publishedAt: parsedDate ? parsedDate.toISOString() : date,
-        updatedAt: updatedDate?.toISOString(),
-        formattedDate: parsedDate
-          ? formatDate(parsedDate, { year: 'numeric', month: 'short', day: 'numeric' })
-          : date,
-        excerpt: getFrontmatterString(data, 'excerpt'),
-        tags: getFrontmatterStringArray(data, 'tags')
-      }
-    ]
+    return isVisiblePost(data.published) ? [toLocalPostSummary(slug, data, 'short')] : []
   })
 
   return posts.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
@@ -59,27 +62,10 @@ export const getPostBySlug = cache(async (slug: string): Promise<LocalPost | und
   const { data, content } = parseFrontmatter(fs.readFileSync(postFile.fullPath, 'utf8'))
   if (!isVisiblePost(data.published)) return undefined
 
-  const processedContent = processContentImages(slug, content, {
-    sourceDir: postFile.sourceDir
-  })
-  const date = getFrontmatterString(data, 'date')
-  const parsedDate = toValidDate(date)
-  const updatedDate = toValidDate(getFrontmatterString(data, 'updated'))
+  const processedContent = processContentImages(slug, content, postFile.sourceDir)
 
   return {
-    source: 'local',
-    slug,
-    href: createLocalPostHref(slug),
-    isDraft: data.published === false,
-    title: normalizeTitle(getFrontmatterString(data, 'title'), slug),
-    thumbnail: extractImageSrc(getFrontmatterString(data, 'thumbnail')),
-    publishedAt: parsedDate ? parsedDate.toISOString() : date,
-    updatedAt: updatedDate?.toISOString(),
-    formattedDate: parsedDate
-      ? formatDate(parsedDate, { year: 'numeric', month: 'long', day: 'numeric' })
-      : date,
-    excerpt: getFrontmatterString(data, 'excerpt'),
-    tags: getFrontmatterStringArray(data, 'tags'),
+    ...toLocalPostSummary(slug, data, 'long'),
     content: processedContent,
     toc: generateToc(processedContent)
   }

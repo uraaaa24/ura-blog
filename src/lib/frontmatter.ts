@@ -1,7 +1,9 @@
 type FrontmatterValue = string | boolean | string[]
 
+export type FrontmatterData = Record<string, FrontmatterValue>
+
 type ParsedFrontmatter = {
-  data: Record<string, FrontmatterValue>
+  data: FrontmatterData
   content: string
 }
 
@@ -15,7 +17,7 @@ const parseScalar = (value: string): string | boolean => {
 }
 
 const parseData = (source: string) => {
-  const data: Record<string, FrontmatterValue> = {}
+  const data: FrontmatterData = {}
   const lines = source.split(/\r?\n/)
   let currentArrayKey: string | null = null
 
@@ -62,16 +64,12 @@ export const parseFrontmatter = (source: string): ParsedFrontmatter => {
   }
 }
 
-export const getFrontmatterString = (
-  data: Record<string, FrontmatterValue>,
-  key: string,
-  fallback = ''
-) => {
+export const getFrontmatterString = (data: FrontmatterData, key: string, fallback = '') => {
   const value = data[key]
   return typeof value === 'string' ? value : fallback
 }
 
-export const getFrontmatterStringArray = (data: Record<string, FrontmatterValue>, key: string) => {
+export const getFrontmatterStringArray = (data: FrontmatterData, key: string) => {
   const value = data[key]
   return Array.isArray(value) ? value : []
 }
