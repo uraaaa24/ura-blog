@@ -4,212 +4,85 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-**Start development server:**
 ```bash
-pnpm dev
-```
-Uses Next.js with Turbopack for fast development mode.
+pnpm dev          # Dev server (Next.js + Turbopack)
+pnpm build        # Production build
+pnpm start        # Start production server
 
-**Build and production:**
-```bash
-pnpm build    # Build for production
-pnpm start    # Start production server
-```
+pnpm lint         # Oxlint
+pnpm lint:fix     # Oxlint with auto-fix
+pnpm format       # oxfmt
+pnpm watch        # tsc in watch mode
 
-**Code quality:**
-```bash
-pnpm lint       # Run Oxlint
-pnpm lint:fix   # Auto-fix linting issues
-pnpm watch      # TypeScript compiler in watch mode
+pnpm test         # Vitest
+pnpm test:ui      # Vitest UI
+
+pnpm add:book     # Interactively add a book to data/books.json
 ```
 
-**Testing:**
-```bash
-pnpm test          # Run Vitest tests
-pnpm test:ui       # Run Vitest with UI
-```
+Pre-commit hooks (lefthook) run oxlint and oxfmt on staged files, and commitlint
+(conventional commits; the subject must not start with an uppercase letter).
 
 ## Architecture Overview
 
-This is a Japanese personal blog built with Next.js 15 App Router following feature-based
-architecture patterns inspired by [Bulletproof React](https://github.com/alan2207/bulletproof-react).
-
-### Feature-Based Architecture
-
-The codebase follows a strict feature-based organization with unidirectional dependencies:
+A Japanese personal blog ("ura's notes") built with Next.js 16 App Router, using a
+feature-based structure inspired by [Bulletproof React](https://github.com/alan2207/bulletproof-react).
 
 ```
 src/
-├── app/                    # Next.js App Router (composition only)
-├── features/               # Feature modules (self-contained)
-│   ├── posts/             # Blog posts feature
-│   ├── books/             # Reading list feature
-│   ├── dev/               # Dev projects list feature
-│   └── about/             # About page feature
-├── components/            # Shared components
-│   ├── ui/               # UI primitives (buttons, inputs, markdown)
-│   └── layouts/          # Layout components (header, footer)
-├── lib/                   # Configured libraries
-├── hooks/                 # Shared React hooks
-├── types/                 # Shared TypeScript types
-└── utils/                 # Shared utility functions
+├── app/
+│   ├── (pages)/      # HTML pages (composition only)
+│   └── (api)/        # Route handlers: feeds, llms.txt, agent markdown, /contents/* images
+├── features/         # Self-contained feature modules
+│   ├── posts/        # Local Markdown posts + Zenn RSS
+│   ├── books/        # Reading list (data/books.json)
+│   ├── dev/          # Dev projects list
+│   ├── crossing-game/# three.js / React Three Fiber game
+│   └── about/
+├── components/       # Shared UI (ui/) and layout (layouts/) components
+├── constants/        # Shared constants (nav links, SNS)
+├── hooks/            # Shared React hooks
+├── lib/              # Shared utilities (date, frontmatter, toc, feed, read-items, ...)
+├── providers/        # Theme provider
+└── proxy.ts          # Rewrites `Accept: text/markdown` requests to agent-markdown
 ```
 
-**Key Principles:**
-- **Unidirectional dependency flow**: `app → features → shared (components, lib, hooks, utils)`
-- **No cross-feature imports**: Features cannot import from other features
-- **Self-contained features**: Each feature has its own api/, components/, types/, utils/
-- **Enforced boundaries**: Oxlint `no-restricted-imports` rules prevent architectural violations
+Each feature only has the folders it needs, from: `components/`, `server/` (data loading
+for Server Components), `stores/` (client state such as read marks), `types/`, `utils/`,
+`constants/`, `hooks/`.
 
-### Feature Structure
+### Dependency Rules
 
-Each feature follows this structure:
+Enforced by Oxlint `no-restricted-imports` in `oxlint.config.ts`:
 
-```
-features/[feature-name]/
-├── api/              # Data fetching and mutations (Server Components)
-├── components/       # Feature-specific components
-├── types/           # Feature-specific TypeScript types
-└── utils/           # Feature-specific utilities
-```
+- `app → features → shared` (components, constants, hooks, lib, providers)
+- Features must not import from other features or from `app`
+- Shared layers must not import from features or `app`
 
-**Example: Posts Feature**
 ```typescript
-// features/posts/api/get-posts.ts
-export const getPosts = cache(async (): Promise<Post[]> => {
-  // Data fetching logic
-})
-
-// app/posts/page.tsx
-import { getPosts } from '@/features/posts/api/get-posts'
+// app/(pages)/posts/page.tsx
 import PostsPageContent from '@/features/posts/components/posts-page-content'
+import { getPosts } from '@/features/posts/server/posts'
 
-export default async function PostsPage() {
-  const posts = await getPosts()
-  return <PostsPageContent posts={posts} />
-}
+const PostsPage = async () => <PostsPageContent posts={await getPosts()} />
 ```
 
-### Content Management
+### Content
 
-- **Local posts**: Markdown files in `/contents/` with frontmatter (title, date, tags, etc.)
-- **External posts**: Fetched from Zenn RSS feed and normalized
-- **Data fetching**: Uses React's `cache()` API for Server Components request deduplication
-- **Post processing**: Markdown parsing with gray-matter, image optimization, TOC generation
+- **Local posts**: `contents/<slug>/index.md` with frontmatter (`title`, `date`, `published`,
+  `tags`, `excerpt`, `thumbnail`, `updated`). `published: false` is a draft, shown only in
+  development. Frontmatter is parsed by the in-house `lib/frontmatter.ts`.
+- **Post images**: relative image links are rewritten to `/contents/<slug>/...` and served by
+  `app/(api)/contents/[...path]/route.ts`; image dimensions are read at build time.
+- **Zenn posts**: fetched from the Zenn RSS feed and merged with local posts.
+- **Books**: `data/books.json`.
+- Markdown is rendered with react-markdown + remark-gfm + rehype-slug; each element has its
+  own component under `features/posts/components/markdown/`.
 
-### Shared Components
+## Guidelines
 
-**UI Components** (`components/ui/`):
-- Markdown rendering components (`markdown/`)
-- Form inputs, buttons, theme toggle
-- Social links, share button
-
-**Layout Components** (`components/layouts/`):
-- Header, footer, section wrappers
-- Breadcrumbs, page headers, scroll-to-top
-
-### Styling
-
-- **CSS Framework**: Tailwind CSS with custom configuration
-- **Typography**: Zen Kaku Gothic New font for Japanese text
-- **Dark Mode**: Theme toggle with system preference detection
-- **Responsive**: Mobile-first design with Tailwind breakpoints
-
-### Environment Configuration
-- Google Analytics integration via `NEXT_PUBLIC_GA_MEASUREMENT_ID`
-- Image optimization configured for CDN assets (cdn.jsdelivr.net)
-- TypeScript with path aliases (`@/*` maps to `src/*`)
-
-### Testing Setup
-- Vitest with jsdom environment for React component testing
-- Testing Library for component interactions
-- Global test setup in `vitest.setup.ts`
-
-## Development Guidelines
-
-### Import Rules
-
-The architecture enforces these import rules via Oxlint (`oxlint.config.ts`):
-
-**✅ Allowed:**
-```typescript
-// App routes can import from features and shared
-import { getPosts } from '@/features/posts/api/get-posts'
-import Section from '@/components/layouts/section'
-
-// Features can import from shared layers
-import { Heading1 } from '@/components/ui/heading'
-import { formatDate } from '@/lib/date'
-
-// Features can import from within themselves
-import { Post } from '../types'
-import { processMarkdown } from '../utils/process-markdown'
-```
-
-**❌ Forbidden:**
-```typescript
-// Cross-feature imports
-import { getPostBySlug } from '@/features/posts/api/get-post-by-slug' // In another feature
-
-// Features importing from app
-import Component from '@/app/_components/something' // In any feature
-
-// Shared layers importing from features or app
-import { Post } from '@/features/posts/types' // In shared lib/components
-```
-
-### Creating New Features
-
-When adding a new feature:
-
-1. **Create the structure:**
-   ```bash
-   mkdir -p src/features/[feature-name]/{api,components,types,utils}
-   ```
-
-2. **Define types first:**
-   ```typescript
-   // features/[feature-name]/types/index.ts
-   export type FeatureData = {
-     // ...
-   }
-   ```
-
-3. **Create API layer with cache():**
-   ```typescript
-   // features/[feature-name]/api/get-data.ts
-   import { cache } from 'react'
-
-   export const getData = cache(async () => {
-     // Fetching logic
-   })
-   ```
-
-4. **Build components:**
-   ```typescript
-   // features/[feature-name]/components/feature-content.tsx
-   import type { FeatureData } from '../types'
-
-   export default function FeatureContent({ data }: { data: FeatureData }) {
-     return <div>{/* ... */}</div>
-   }
-   ```
-
-5. **Compose in app routes:**
-   ```typescript
-   // app/[feature-name]/page.tsx
-   import { getData } from '@/features/[feature-name]/api/get-data'
-   import FeatureContent from '@/features/[feature-name]/components/feature-content'
-
-   export default async function FeaturePage() {
-     const data = await getData()
-     return <FeatureContent data={data} />
-   }
-   ```
-
-### Server Components Best Practices
-
-- **Use React's `cache()`** for data fetching instead of React Query
-- **Keep business logic in features** not in app routes
-- **Minimize 'use client'** directives - only for interactivity
-- **Colocate types** with features, not in global types/
+- Load data in `features/*/server/` with React `cache()`; no client data-fetching library.
+- Keep business logic in features, not in app routes.
+- Use `'use client'` only where interactivity is needed.
+- Colocate types with their feature.
+- Tests: Vitest + jsdom + Testing Library, setup in `vitest.setup.ts`.
