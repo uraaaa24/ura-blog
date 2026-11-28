@@ -1,8 +1,10 @@
 import Image from 'next/image'
 
+import PageHeader from '@/components/layouts/page-header'
 import Section from '@/components/layouts/section'
-import { Heading1, Heading2 } from '@/components/ui/heading'
+import SectionHeader from '@/components/layouts/section-header'
 import SocialLinks from '@/components/ui/social-links'
+import { SITE } from '@/constants/site'
 import { extractImageSrc } from '@/lib/emoji'
 
 const ICON_SIZE = 120
@@ -12,12 +14,12 @@ const AboutContent = () => {
 
   return (
     <>
-      <Heading1>About</Heading1>
+      <PageHeader title="About" />
 
       <Section>
         <div className="flex flex-col items-center gap-12">
           <Image
-            src="/ura-icon.png"
+            src={SITE.icon}
             alt="Profile picture"
             width={ICON_SIZE}
             height={ICON_SIZE}
@@ -37,7 +39,7 @@ const AboutContent = () => {
       </Section>
 
       <Section>
-        <Heading2>Tech Stack</Heading2>
+        <SectionHeader title="Tech Stack" />
         <ul className="list-disc space-y-2 pl-6 text-gray-800 dark:text-gray-200">
           <li>
             <strong className="text-gray-900 dark:text-gray-100">Languages:</strong> TypeScript,
@@ -66,7 +68,7 @@ const AboutContent = () => {
       </Section>
 
       <Section>
-        <Heading2>Blog</Heading2>
+        <SectionHeader title="Blog" />
         <p className="text-gray-800 dark:text-gray-200">
           On this blog, I write about software development, personal projects, English learning,
           books, and daily reflections.
@@ -77,7 +79,7 @@ const AboutContent = () => {
       </Section>
 
       <Section>
-        <Heading2>Interests</Heading2>
+        <SectionHeader title="Interests" />
         <p className="text-gray-800 dark:text-gray-200">
           I like football, coffee, reading, and learning English.
           <br />
@@ -97,7 +99,7 @@ const AboutContent = () => {
       </Section>
 
       <Section>
-        <Heading2>Social Links</Heading2>
+        <SectionHeader title="Social Links" />
         <SocialLinks />
       </Section>
     </>
