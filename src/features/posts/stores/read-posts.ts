@@ -2,7 +2,5 @@
 
 import { createReadItemsStore } from '@/lib/read-items'
 
-const { markAsRead, useReadKeys } = createReadItemsStore('gana-blog:read-posts')
-
-export const markPostAsRead = markAsRead
-export const useReadPostKeys = useReadKeys
+export const { markAsRead: markPostAsRead, useReadKeys: useReadPostKeys } =
+  createReadItemsStore('gana-blog:read-posts')
