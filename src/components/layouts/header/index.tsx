@@ -41,7 +41,7 @@ const Header = () => {
   return (
     <header className="pt-10">
       <nav className="flex justify-center">
-        <ul className="flex items-center justify-center space-x-6 rounded-full bg-white/80 px-6 py-2 backdrop-blur-md dark:bg-gray-800/80">
+        <ul className="flex items-center justify-center space-x-4 rounded-full bg-white/80 px-4 py-2 backdrop-blur-md sm:space-x-6 sm:px-6 dark:bg-gray-800/80">
           {navLinks.map((link) => (
             <li key={link.href}>
               <LinkItem isActive={link.href === activeHref} href={link.href} label={link.label} />
