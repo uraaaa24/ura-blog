@@ -22,7 +22,6 @@ const PostItem = ({ post, postKey, isRead, headingLevel }: PostItemProps) => {
     <ListItem
       href={post.href}
       title={post.title}
-      description={post.excerpt || undefined}
       headingLevel={headingLevel}
       thumbnail={post.thumbnail}
       isExternal={post.source === 'zenn'}

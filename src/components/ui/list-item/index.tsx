@@ -11,8 +11,6 @@ type ListItemProps = {
   title: string
   /** タイトルの下に表示する日付や説明 */
   meta: ReactNode
-  /** metaの下に1行で表示する概要 */
-  description?: string
   /** 見出しのレベル。ページ見出し(h1)の直下に並べる場合はh2にする */
   headingLevel?: 'h2' | 'h3'
   /** サムネイル画像。無い場合はタイトルの頭文字を表示する */
@@ -32,7 +30,6 @@ const ListItem = ({
   href,
   title,
   meta,
-  description,
   headingLevel: Heading = 'h3',
   thumbnail,
   showThumbnail = true,
@@ -91,11 +88,6 @@ const ListItem = ({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
               {meta}
             </div>
-            {description && (
-              <p className="line-clamp-1 text-sm leading-6 text-gray-500 dark:text-gray-400">
-                {description}
-              </p>
-            )}
             {isRead && <span className="sr-only">Read</span>}
           </div>
         </div>
