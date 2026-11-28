@@ -3,4 +3,4 @@
 import { createReadItemsStore } from '@/lib/read-items'
 
 export const { markAsRead: markBookAsRead, useReadKeys: useReadBookKeys } =
-  createReadItemsStore('gana-blog:read-books')
+  createReadItemsStore('ura-notes:read-books')

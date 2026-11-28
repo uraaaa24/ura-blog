@@ -21,7 +21,7 @@ vi.mock('./local-post-files', () => ({
 const tempDirectories: string[] = []
 
 const createPostFile = (slug: string, markdown: string) => {
-  const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gana-blog-summary-'))
+  const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ura-notes-summary-'))
   const fullPath = path.join(sourceDir, 'index.md')
   fs.writeFileSync(fullPath, markdown)
   tempDirectories.push(sourceDir)
