@@ -1,5 +1,17 @@
 import { BASE_URL } from './envs'
 
+/** XMLのテキストや属性値に入れられるようにエスケープする。 */
+const escapeXml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+
+const toDescription = (post: FeedPost) =>
+  escapeXml(post.excerpt || `${post.title}について書いた記事です。`)
+
 type FeedPost = {
   href: string
   title: string
@@ -21,12 +33,12 @@ export function generateRSSFeed(posts: FeedPost[]): string {
 
       return `
     <item>
-      <title><![CDATA[${post.title}]]></title>
+      <title>${escapeXml(post.title)}</title>
       <link>${postUrl}</link>
       <guid isPermaLink="true">${postUrl}</guid>
-      <description><![CDATA[${post.excerpt || `${post.title}について書いた記事です。`}]]></description>
+      <description>${toDescription(post)}</description>
       <pubDate>${pubDate}</pubDate>
-      ${post.tags ? post.tags.map((tag) => `<category>${tag}</category>`).join('\n      ') : ''}
+      ${post.tags ? post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ') : ''}
     </item>`
     })
     .join('\n')
@@ -60,16 +72,16 @@ export function generateAtomFeed(posts: FeedPost[]): string {
 
       return `
   <entry>
-    <title>${post.title}</title>
+    <title>${escapeXml(post.title)}</title>
     <link href="${postUrl}" />
     <id>${postUrl}</id>
     <updated>${published}</updated>
     <published>${published}</published>
-    <summary type="html"><![CDATA[${post.excerpt || `${post.title}について書いた記事です。`}]]></summary>
+    <summary>${toDescription(post)}</summary>
     <author>
       <name>ura</name>
     </author>
-    ${post.tags ? post.tags.map((tag) => `<category term="${tag}"/>`).join('\n    ') : ''}
+    ${post.tags ? post.tags.map((tag) => `<category term="${escapeXml(tag)}"/>`).join('\n    ') : ''}
   </entry>`
     })
     .join('\n')
