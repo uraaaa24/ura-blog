@@ -1,3 +1,4 @@
+import { STATIC_PAGES } from '../constants/static-pages'
 import { BASE_URL } from './envs'
 
 export const discoveryLinks = [
@@ -22,6 +23,19 @@ export function prefersMarkdown(accept: string): boolean {
   const markdown = ranges.find(({ type }) => type === 'text/markdown')?.q ?? 0
   const html = ranges.find(({ type }) => type === 'text/html')?.q ?? 0
   return markdown > 0 && markdown >= html
+}
+
+/**
+ * Markdownを求めるリクエストの書き換え先。
+ * 記事系のページはMarkdown版へ、HTMLしかない固定ページはそのまま、
+ * それ以外の存在しないパスはMarkdownの404を返すルートへ送る。
+ */
+export function markdownRewritePath(pathname: string): string | undefined {
+  if (pathname === '/') return '/agent-markdown/index'
+  if (pathname === '/posts' || /^\/posts\/[^/]+$/.test(pathname))
+    return `/agent-markdown${pathname}`
+  if ((STATIC_PAGES as readonly string[]).includes(pathname)) return undefined
+  return `/agent-markdown${pathname}`
 }
 
 export const apiCatalog = {

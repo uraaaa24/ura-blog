@@ -35,6 +35,20 @@ describe('Markdown route', () => {
     expect((await GET(request, params(['posts', slug]))).status).toBe(404)
   })
 
+  it.each([
+    [['posts', 'missing'], '/posts/missing'],
+    [['no-such-page'], '/no-such-page']
+  ])('returns a Markdown 404 body for %j', async (segments, pathname) => {
+    const response = await GET(request, params(segments))
+    expect(response.status).toBe(404)
+    expect(response.headers.get('content-type')).toBe('text/markdown; charset=utf-8')
+    const text = await response.text()
+    expect(text).toMatch(/^# 404 Not Found/)
+    expect(text).toContain(`\`${pathname}\``)
+    expect(text).toContain('/llms.txt')
+    expect(text).toContain('/sitemap.xml')
+  })
+
   it('omits drafts from the index', async () => {
     const response = await GET(request, params(['index']))
     const text = await response.text()

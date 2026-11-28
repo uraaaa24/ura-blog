@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-import { prefersMarkdown } from '@/lib/agent-discovery'
+import { markdownRewritePath, prefersMarkdown } from '@/lib/agent-discovery'
 
 export function proxy(request: NextRequest) {
-  if (prefersMarkdown(request.headers.get('accept') ?? '')) {
+  const rewritePath = prefersMarkdown(request.headers.get('accept') ?? '')
+    ? markdownRewritePath(request.nextUrl.pathname)
+    : undefined
+  if (rewritePath) {
     const destination = request.nextUrl.clone()
-    destination.pathname = `/agent-markdown${request.nextUrl.pathname === '/' ? '/index' : request.nextUrl.pathname}`
+    destination.pathname = rewritePath
     destination.search = ''
     const response = NextResponse.rewrite(destination)
     response.headers.set('Vary', 'Accept')
@@ -17,4 +20,9 @@ export function proxy(request: NextRequest) {
   return response
 }
 
-export const config = { matcher: ['/', '/posts', '/posts/:slug'] }
+// Every page path; skips Next internals, route handlers with their own formats, and files with an extension.
+export const config = {
+  matcher: [
+    '/((?!_next/|api/|api$|agent-markdown|contents/|\\.well-known/|.*opengraph-image|.*\\.).*)'
+  ]
+}

@@ -1,29 +1,13 @@
 import type { MetadataRoute } from 'next'
 
+import { STATIC_PAGES } from '@/constants/static-pages'
 import { getLocalPosts } from '@/features/posts/server/posts'
 import { BASE_URL } from '@/lib/envs'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const defaultPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL
-    },
-    {
-      url: `${BASE_URL}/about`
-    },
-    {
-      url: `${BASE_URL}/posts`
-    },
-    {
-      url: `${BASE_URL}/books`
-    },
-    {
-      url: `${BASE_URL}/dev`
-    },
-    {
-      url: `${BASE_URL}/dev/crossy-road`
-    }
-  ]
+  const defaultPages: MetadataRoute.Sitemap = STATIC_PAGES.map((page) => ({
+    url: page === '/' ? BASE_URL : `${BASE_URL}${page}`
+  }))
 
   const localPosts = await getLocalPosts()
   const postPages: MetadataRoute.Sitemap = localPosts

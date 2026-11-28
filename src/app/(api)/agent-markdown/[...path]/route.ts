@@ -1,6 +1,7 @@
 import { SITE } from '@/constants/site'
 import { getPosts, getPostBySlug } from '@/features/posts/server/posts'
 import { BASE_URL } from '@/lib/envs'
+import { markdownNotFound } from '@/lib/http-errors'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const { path: segments } = await params
@@ -17,7 +18,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   } else {
     const match = /^\/posts\/([^/]+)$/.exec(path)
     const post = match ? await getPostBySlug(match[1]) : undefined
-    if (!post || post.isDraft) return new Response('Not Found', { status: 404 })
+    if (!post || post.isDraft) return markdownNotFound(path)
     markdown = `# ${post.title}\n\n${BASE_URL}${post.href}\n\n${post.content}`
   }
   return new Response(markdown, {
