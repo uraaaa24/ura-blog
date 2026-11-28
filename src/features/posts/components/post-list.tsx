@@ -4,6 +4,7 @@ import { useReadPostKeys } from '../stores/read-posts'
 import type { PostSummary } from '../types'
 import { createPostReadKey } from '../utils/post-read-key'
 import PostItem from './post-item'
+import List from '@/components/ui/list'
 
 type PostListProps = {
   posts: PostSummary[]
@@ -13,7 +14,7 @@ const PostList = ({ posts }: PostListProps) => {
   const readPostKeys = useReadPostKeys()
 
   return (
-    <ul className="isolate border-b border-gray-300 dark:border-gray-600">
+    <List>
       {posts.map((post) => {
         const postKey = createPostReadKey(post)
 
@@ -23,7 +24,7 @@ const PostList = ({ posts }: PostListProps) => {
           </li>
         )
       })}
-    </ul>
+    </List>
   )
 }
 

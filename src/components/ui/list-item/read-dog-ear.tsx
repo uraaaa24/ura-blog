@@ -5,7 +5,7 @@ const ReadDogEar = () => (
     <path
       d="m0 0 18 18"
       strokeWidth="1"
-      className="stroke-gray-300 group-focus-visible/post-item:stroke-gray-400 group-focus-visible/post-item:stroke-[1.5] dark:stroke-gray-600 dark:group-focus-visible/post-item:stroke-gray-400"
+      className="stroke-gray-300 group-focus-visible/list-item:stroke-gray-400 group-focus-visible/list-item:stroke-[1.5] dark:stroke-gray-600 dark:group-focus-visible/list-item:stroke-gray-400"
     />
   </svg>
 )
