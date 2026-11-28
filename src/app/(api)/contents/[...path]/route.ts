@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-const contentsDirectory = path.join(process.cwd(), 'contents')
+import { postsDirectory } from '@/features/posts/server/local-post-files'
+import { resolveInside } from '@/lib/safe-path'
 
 const contentTypes: Record<string, string> = {
   '.avif': 'image/avif',
@@ -14,18 +15,8 @@ const contentTypes: Record<string, string> = {
 }
 
 const resolveContentPath = (segments: string[]) => {
-  const filePath = path.resolve(contentsDirectory, ...segments)
-  const relativePath = path.relative(contentsDirectory, filePath)
-
-  if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) {
-    return undefined
-  }
-
-  if (path.basename(filePath) === 'index.md' || path.extname(filePath).toLowerCase() === '.md') {
-    return undefined
-  }
-
-  return filePath
+  const filePath = resolveInside(postsDirectory, ...segments)
+  return filePath && path.extname(filePath).toLowerCase() !== '.md' ? filePath : undefined
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {

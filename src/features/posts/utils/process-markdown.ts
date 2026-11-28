@@ -1,66 +1,26 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const postsDirectory = path.join(process.cwd(), 'contents')
-
-type ProcessContentImagesOptions = {
-  sourceDir?: string
-}
+import { resolveInside } from '@/lib/safe-path'
 
 const isExternalOrPublicPath = (src: string) =>
   src.startsWith('/') || /^[a-z][a-z0-9+.-]*:/i.test(src)
 
-const splitImagePath = (src: string) => {
-  const match = src.match(/^([^?#]*)([?#].*)?$/)
-  return {
-    pathname: match?.[1] ?? src,
-    suffix: match?.[2] ?? ''
-  }
-}
-
-const toPublicContentPath = (slug: string, relativePath: string) =>
-  `/contents/${slug}/${relativePath.split(path.sep).join('/')}`
-
-const resolveLocalImage = (src: string, sourceDir: string) => {
-  const { pathname, suffix } = splitImagePath(src)
-  const absolutePath = path.resolve(sourceDir, pathname)
-  const relativePath = path.relative(sourceDir, absolutePath)
-
-  if (
-    !relativePath.startsWith('..') &&
-    !path.isAbsolute(relativePath) &&
-    fs.existsSync(absolutePath)
-  ) {
-    return {
-      relativePath,
-      suffix
-    }
-  }
-
-  return undefined
-}
-
 /**
- * コンテンツ内の画像リンクを処理するヘルパー関数
+ * 記事ディレクトリ内の画像への相対リンクを、配信用のパスに書き換える
  * ![alt](./image.png) → ![alt](/contents/slug/image.png)
  */
-export const processContentImages = (
-  slug: string,
-  content: string,
-  options: ProcessContentImagesOptions = {}
-): string => {
-  const sourceDir = options.sourceDir ?? postsDirectory
-  const imageRegex = /!\[([^\]]*)\]\(([^)]+)\)/g
-  return content.replace(imageRegex, (match, alt, src) => {
+export const processContentImages = (slug: string, content: string, sourceDir: string): string =>
+  content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt: string, src: string) => {
     if (isExternalOrPublicPath(src)) return match
 
-    const image = resolveLocalImage(src, sourceDir)
-    if (!image) return match
+    const [, pathname = src, suffix = ''] = src.match(/^([^?#]*)([?#].*)?$/) ?? []
+    const absolutePath = resolveInside(sourceDir, pathname)
+    if (!absolutePath || !fs.existsSync(absolutePath)) return match
 
-    const publicPath = toPublicContentPath(slug, image.relativePath)
-    return `![${alt}](${publicPath}${image.suffix})`
+    const relativePath = path.relative(sourceDir, absolutePath).split(path.sep).join('/')
+    return `![${alt}](/contents/${slug}/${relativePath}${suffix})`
   })
-}
 
 /**
  * タイトルの正規化

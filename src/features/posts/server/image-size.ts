@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { postsDirectory } from './local-post-files'
+import { resolveInside } from '@/lib/safe-path'
 
 const publicDirectory = path.join(process.cwd(), 'public')
 const CONTENTS_PREFIX = '/contents/'
@@ -21,11 +22,7 @@ const resolveLocalImagePath = (src: string): string | undefined => {
     ? [postsDirectory, pathname.slice(CONTENTS_PREFIX.length)]
     : [publicDirectory, pathname.slice(1)]
 
-  const filePath = path.resolve(baseDir, relativePath)
-  const relative = path.relative(baseDir, filePath)
-  if (relative.startsWith('..') || path.isAbsolute(relative)) return undefined
-
-  return filePath
+  return resolveInside(baseDir, relativePath)
 }
 
 /** ローカル画像の表示上の幅と高さを返す。取得できない場合はundefined。 */

@@ -21,7 +21,7 @@ describe('processContentImages', () => {
       '![Public](/already-public.png)'
     ].join('\n')
 
-    expect(processContentImages('cc-sdd', content, { sourceDir })).toBe(
+    expect(processContentImages('cc-sdd', content, sourceDir)).toBe(
       [
         '![Alt](/contents/cc-sdd/image.png)',
         '![Diagram](/contents/cc-sdd/assets/diagram.png?raw=1)',
@@ -37,7 +37,7 @@ describe('processContentImages', () => {
     fs.mkdirSync(sourceDir)
     fs.writeFileSync(path.join(parentDir, 'shared.png'), '')
 
-    expect(processContentImages('post', '![Shared](../shared.png)', { sourceDir })).toBe(
+    expect(processContentImages('post', '![Shared](../shared.png)', sourceDir)).toBe(
       '![Shared](../shared.png)'
     )
   })
