@@ -23,7 +23,6 @@ describe('navLinks', () => {
       label: 'Books'
     })
 
-    // Devは一時的に非表示
     // expect(dev).toMatchObject({
     //   href: '/dev',
     //   label: 'Dev'
