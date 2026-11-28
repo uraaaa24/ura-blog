@@ -5,6 +5,7 @@ import Script from 'next/script'
 import type { ReactNode } from 'react'
 
 import AgentTools from '@/components/agent-tools'
+import { SITE } from '@/constants/site'
 import { BASE_URL, GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from '@/lib/envs'
 import { generateWebSiteStructuredData } from '@/lib/structured-data'
 import { ThemeProvider } from '@/providers/theme-provider'
@@ -16,16 +17,13 @@ const inter = Inter({
   display: 'swap'
 })
 
-const siteDescription =
-  'uraがReact、Next.js、TypeScriptを中心に、フロントエンド開発や日々の学びを記録する個人ブログです。'
-
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "ura's notes",
-    template: "%s | ura's notes"
+    default: SITE.name,
+    template: `%s | ${SITE.name}`
   },
-  description: siteDescription,
+  description: SITE.description,
   keywords: [
     'React',
     'Next.js',
@@ -38,8 +36,8 @@ export const metadata: Metadata = {
     'TailwindCSS',
     '技術ブログ'
   ],
-  authors: [{ name: 'ura' }],
-  creator: 'ura',
+  authors: [{ name: SITE.author }],
+  creator: SITE.author,
   alternates: {
     canonical: BASE_URL,
     types: {
@@ -49,24 +47,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'ja_JP',
+    locale: SITE.locale,
     url: BASE_URL,
-    siteName: "ura's notes",
-    title: "ura's notes",
-    description: siteDescription,
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
     images: [
       {
         url: `${BASE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "ura's notes"
+        alt: SITE.name
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: "ura's notes",
-    description: siteDescription,
+    title: SITE.name,
+    description: SITE.description,
     images: [`${BASE_URL}/opengraph-image`]
   },
   robots: {

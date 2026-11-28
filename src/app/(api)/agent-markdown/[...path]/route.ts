@@ -1,3 +1,4 @@
+import { SITE } from '@/constants/site'
 import { getPosts, getPostBySlug } from '@/features/posts/server/posts'
 import { BASE_URL } from '@/lib/envs'
 
@@ -8,7 +9,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   if (path === '/' || path === '/posts') {
     const posts = await getPosts()
     markdown =
-      `# ${path === '/' ? "ura's notes" : 'Posts'}\n\nReact、Next.js、TypeScriptや日々の学びを記録する個人ブログ。\n\n` +
+      `# ${path === '/' ? SITE.name : 'Posts'}\n\n${SITE.description}\n\n` +
       posts
         .filter((post) => post.source !== 'local' || !post.isDraft)
         .map((post) => `- [${post.title}](${new URL(post.href, BASE_URL)}): ${post.excerpt}`)

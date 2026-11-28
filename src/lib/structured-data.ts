@@ -1,5 +1,23 @@
 import { BASE_URL } from './envs'
+import { getPostDescription, SITE } from '@/constants/site'
 import { SOCIAL_LINKS } from '@/constants/sns'
+
+const ICON_URL = `${BASE_URL}${SITE.icon}`
+const SAME_AS = [SOCIAL_LINKS.github.href, SOCIAL_LINKS.zenn.href, SOCIAL_LINKS.x.href]
+
+const author = {
+  '@type': 'Person',
+  name: SITE.author,
+  url: BASE_URL,
+  image: ICON_URL,
+  sameAs: SAME_AS
+}
+
+const publisher = {
+  '@type': 'Organization',
+  name: SITE.name,
+  logo: { '@type': 'ImageObject', url: ICON_URL }
+}
 
 type ArticleStructuredData = {
   href: string
@@ -19,31 +37,18 @@ export function generateArticleStructuredData(post: ArticleStructuredData) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt || `${post.title}について書いた記事です。`,
-    image: post.thumbnail || `${BASE_URL}/ura-icon.png`,
+    description: getPostDescription(post),
+    image: post.thumbnail || ICON_URL,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    author: {
-      '@type': 'Person',
-      name: 'ura',
-      url: BASE_URL,
-      image: `${BASE_URL}/ura-icon.png`,
-      sameAs: [SOCIAL_LINKS.github.href, SOCIAL_LINKS.zenn.href, SOCIAL_LINKS.x.href]
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: "ura's notes",
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/ura-icon.png`
-      }
-    },
+    author,
+    publisher,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': new URL(post.href, BASE_URL).toString()
     },
     keywords: post.tags?.join(', '),
-    inLanguage: 'ja-JP',
+    inLanguage: SITE.language,
     articleSection: post.tags?.[0] || 'プログラミング'
   }
 }
@@ -55,16 +60,11 @@ export function generateWebSiteStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: "ura's notes",
-    description:
-      'uraがReact、Next.js、TypeScriptを中心に、フロントエンド開発や日々の学びを記録する個人ブログです。',
+    name: SITE.name,
+    description: SITE.description,
     url: BASE_URL,
     author: {
-      '@type': 'Person',
-      name: 'ura',
-      url: BASE_URL,
-      image: `${BASE_URL}/ura-icon.png`,
-      sameAs: [SOCIAL_LINKS.github.href, SOCIAL_LINKS.zenn.href, SOCIAL_LINKS.x.href],
+      ...author,
       knowsAbout: [
         'React',
         'Next.js',
@@ -75,17 +75,10 @@ export function generateWebSiteStructuredData() {
         'TailwindCSS'
       ]
     },
-    publisher: {
-      '@type': 'Organization',
-      name: "ura's notes",
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/ura-icon.png`
-      }
-    },
+    publisher,
     image: `${BASE_URL}/opengraph-image`,
-    sameAs: [SOCIAL_LINKS.github.href, SOCIAL_LINKS.zenn.href, SOCIAL_LINKS.x.href],
-    inLanguage: 'ja-JP',
+    sameAs: SAME_AS,
+    inLanguage: SITE.language,
     keywords: 'React, Next.js, TypeScript, フロントエンド開発, Web開発, プログラミング'
   }
 }

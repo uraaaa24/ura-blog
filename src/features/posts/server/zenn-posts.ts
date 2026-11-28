@@ -1,6 +1,7 @@
 import { cache } from 'react'
 
 import type { ZennPostSummary } from '../types'
+import { SOCIAL_LINKS } from '@/constants/sns'
 import { formatDate } from '@/lib/date-utils'
 
 export type ZennRSSItem = {
@@ -53,7 +54,7 @@ export const toZennPostSummary = (item: ZennRSSItem): ZennPostSummary => {
 
 export const getZennPosts = cache(async (): Promise<ZennPostSummary[]> => {
   try {
-    const response = await fetch('https://zenn.dev/uraaaa24/feed?all=1', {
+    const response = await fetch(`${SOCIAL_LINKS.zenn.href}/feed?all=1`, {
       next: { revalidate: 3600 }
     })
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)

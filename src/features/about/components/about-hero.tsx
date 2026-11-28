@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { SITE } from '@/constants/site'
 import { SOCIAL_LINKS } from '@/constants/sns'
 
 const HeroContent = () => {
@@ -8,7 +9,7 @@ const HeroContent = () => {
     <div className="flex flex-col items-center justify-center space-y-8 md:space-y-14">
       <Image
         priority
-        src="/ura-icon.png"
+        src={SITE.icon}
         alt="ura's avatar"
         width={120}
         height={120}
@@ -18,7 +19,7 @@ const HeroContent = () => {
       <div className="max-w-2xl space-y-6 text-center md:space-y-8">
         <div className="relative inline-block">
           <h1 className="text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            ura&apos;s notes
+            {SITE.name}
           </h1>
         </div>
 

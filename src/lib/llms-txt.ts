@@ -1,4 +1,6 @@
 import { BASE_URL } from './envs'
+import { SITE } from '@/constants/site'
+import { SOCIAL_LINKS } from '@/constants/sns'
 
 type LLMPost = {
   href: string
@@ -23,11 +25,11 @@ export function generateLLMSTxt(posts: LLMPost[]): string {
     })
     .join('\n')
 
-  return `# ura's notes
+  return `# ${SITE.name}
 
-uraがReact、Next.js、TypeScriptを中心に、フロントエンド開発や日々の学びを記録する個人ブログです。
+${SITE.description}
 
-> Author: ura
+> Author: ${SITE.author}
 > Language: Japanese
 > Last Updated: ${currentDate}
 
@@ -67,8 +69,8 @@ ${recentPosts}
 
 # Contact & Social
 
-- GitHub: https://github.com/uraaaa24
-- X (Twitter): https://twitter.com/____gana24
-- Zenn: https://zenn.dev/uraaaa24
+- GitHub: ${SOCIAL_LINKS.github.href}
+- X (Twitter): ${SOCIAL_LINKS.x.href}
+- Zenn: ${SOCIAL_LINKS.zenn.href}
 `
 }

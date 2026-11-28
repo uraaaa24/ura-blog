@@ -1,4 +1,5 @@
 import { BASE_URL } from './envs'
+import { getPostDescription, SITE } from '@/constants/site'
 
 /** XMLのテキストや属性値に入れられるようにエスケープする。 */
 const escapeXml = (value: string) =>
@@ -9,8 +10,7 @@ const escapeXml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
 
-const toDescription = (post: FeedPost) =>
-  escapeXml(post.excerpt || `${post.title}について書いた記事です。`)
+const toDescription = (post: FeedPost) => escapeXml(getPostDescription(post))
 
 type FeedPost = {
   href: string
@@ -48,9 +48,9 @@ export function generateRSSFeed(posts: FeedPost[]): string {
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ura's notes</title>
+    <title>${escapeXml(SITE.name)}</title>
     <link>${BASE_URL}</link>
-    <description>uraがフロントエンド開発や日々の学びを記録する個人ブログです。</description>
+    <description>${SITE.description}</description>
     <language>ja</language>
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -79,7 +79,7 @@ export function generateAtomFeed(posts: FeedPost[]): string {
     <published>${published}</published>
     <summary>${toDescription(post)}</summary>
     <author>
-      <name>ura</name>
+      <name>${SITE.author}</name>
     </author>
     ${post.tags ? post.tags.map((tag) => `<category term="${escapeXml(tag)}"/>`).join('\n    ') : ''}
   </entry>`
@@ -88,14 +88,14 @@ export function generateAtomFeed(posts: FeedPost[]): string {
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>ura's notes</title>
+  <title>${escapeXml(SITE.name)}</title>
   <link href="${BASE_URL}" />
   <link href="${BASE_URL}/atom.xml" rel="self" type="application/atom+xml"/>
   <id>${BASE_URL}</id>
   <updated>${updatedDate}</updated>
-  <subtitle>uraがフロントエンド開発や日々の学びを記録する個人ブログです。</subtitle>
+  <subtitle>${SITE.description}</subtitle>
   <author>
-    <name>ura</name>
+    <name>${SITE.author}</name>
     <uri>${BASE_URL}</uri>
   </author>
   ${atomEntries}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { SITE } from '@/constants/site'
 import PostsPageContent from '@/features/posts/components/posts-page-content'
 import { getPosts } from '@/features/posts/server/posts'
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description: 'フロントエンド開発やプログラミングに関する記事をまとめたブログ一覧。',
   alternates: { canonical: '/posts' },
   openGraph: {
-    title: "Posts | ura's notes",
+    title: `Posts | ${SITE.name}`,
     description: 'フロントエンド開発やプログラミングに関する記事をまとめたブログ一覧。',
     url: '/posts',
     images: ['/opengraph-image'],

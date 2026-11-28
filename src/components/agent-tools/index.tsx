@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 
+import { SITE } from '@/constants/site'
+
 type Article = { title: string; href: string; excerpt: string; tags: string[] }
 type ModelContext = {
   registerTool: (
@@ -35,8 +37,7 @@ export default function AgentTools() {
         context.registerTool(
           {
             name: 'search_articles',
-            description:
-              "Search public articles on ura's notes by title, excerpt, or tag. Returns source URLs.",
+            description: `Search public articles on ${SITE.name} by title, excerpt, or tag. Returns source URLs.`,
             inputSchema: {
               type: 'object',
               properties: {

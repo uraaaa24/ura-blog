@@ -7,6 +7,7 @@ import Breadcrumb from '@/components/layouts/breadcrumb'
 import ScrollToTop from '@/components/layouts/scroll-to-top'
 import ShareButton from '@/components/ui/share-button'
 import TableOfContents from '@/components/ui/table-of-contents'
+import { getPostDescription, SITE } from '@/constants/site'
 import DraftBadge from '@/features/posts/components/draft-badge'
 import PostContent from '@/features/posts/components/post-content'
 import ReadPostTracker from '@/features/posts/components/read-post-tracker'
@@ -32,7 +33,7 @@ export async function generateMetadata(props: {
   }
 
   const canonicalUrl = new URL(post.href, BASE_URL)
-  const description = post.excerpt || `${post.title}について書いた記事です。`
+  const description = getPostDescription(post)
 
   return {
     title: post.title,
@@ -44,8 +45,8 @@ export async function generateMetadata(props: {
       title: post.title,
       description,
       url: canonicalUrl,
-      siteName: "ura's notes",
-      locale: 'ja_JP',
+      siteName: SITE.name,
+      locale: SITE.locale,
       type: 'article',
       publishedTime: post.publishedAt,
       tags: post.tags
@@ -131,14 +132,16 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
           <div className="mt-30 space-y-16">
             <div className="flex gap-4 px-2">
               <Image
-                src="/ura-icon.png"
+                src={SITE.icon}
                 alt=""
                 width={64}
                 height={64}
                 className="rounded-full object-cover"
               />
               <div className="flex flex-col justify-center gap-1">
-                <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">ura</p>
+                <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                  {SITE.author}
+                </p>
                 <p className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
                   Software Engineer
                   {soccerBallSrc ? (

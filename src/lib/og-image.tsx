@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { SITE } from '@/constants/site'
 export const OG_IMAGE_SIZE = {
   width: 1200,
   height: 630
@@ -9,7 +10,6 @@ export const OG_IMAGE_SIZE = {
 
 export const OG_IMAGE_CONTENT_TYPE = 'image/png'
 
-const SITE_NAME = "ura's notes"
 const FONT_FAMILY = 'Zen Kaku Gothic New'
 
 type FontWeight = 500 | 700
@@ -43,7 +43,7 @@ const loadGoogleFont = async (weight: FontWeight, text: string) => {
 }
 
 const loadAvatar = async () => {
-  const avatar = await readFile(path.join(process.cwd(), 'public/ura-icon.png'))
+  const avatar = await readFile(path.join(process.cwd(), 'public', SITE.icon))
   return `data:image/png;base64,${avatar.toString('base64')}`
 }
 
@@ -57,11 +57,11 @@ type OgImageOptions = {
  * 記事ではタイトルを見出しにしてブログ名を添え、サイト全体ではブログ名だけを見出しにする。
  */
 export const createOgImage = async ({ title }: OgImageOptions = {}) => {
-  const heading = title ?? SITE_NAME
+  const heading = title ?? SITE.name
 
   const [avatar, ...fonts] = await Promise.all([
     loadAvatar(),
-    loadGoogleFont(500, SITE_NAME),
+    loadGoogleFont(500, SITE.name),
     loadGoogleFont(700, heading)
   ])
 
@@ -94,7 +94,7 @@ export const createOgImage = async ({ title }: OgImageOptions = {}) => {
       >
         {heading}
       </div>
-      {title && <div style={{ fontSize: 26, fontWeight: 500, color: '#6b7280' }}>{SITE_NAME}</div>}
+      {title && <div style={{ fontSize: 26, fontWeight: 500, color: '#6b7280' }}>{SITE.name}</div>}
     </div>,
     {
       ...OG_IMAGE_SIZE,
