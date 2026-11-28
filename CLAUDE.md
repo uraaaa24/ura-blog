@@ -43,6 +43,7 @@ src/
 ├── app/                    # Next.js App Router (composition only)
 ├── features/               # Feature modules (self-contained)
 │   ├── posts/             # Blog posts feature
+│   ├── books/             # Reading list feature
 │   ├── dev/               # Dev projects list feature
 │   └── about/             # About page feature
 ├── components/            # Shared components

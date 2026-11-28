@@ -4,9 +4,9 @@ import { navLinks } from './nav-links'
 
 describe('navLinks', () => {
   it('contains expected navigation items', () => {
-    expect(navLinks).toHaveLength(4)
+    expect(navLinks).toHaveLength(5)
 
-    const [home, posts, dev, about] = navLinks
+    const [home, posts, books, dev, about] = navLinks
 
     expect(home).toMatchObject({
       href: '/',
@@ -16,6 +16,11 @@ describe('navLinks', () => {
     expect(posts).toMatchObject({
       href: '/posts',
       label: 'Posts'
+    })
+
+    expect(books).toMatchObject({
+      href: '/books',
+      label: 'Books'
     })
 
     expect(dev).toMatchObject({

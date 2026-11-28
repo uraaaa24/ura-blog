@@ -54,6 +54,7 @@ export default defineConfig({
   },
   overrides: [
     featureBoundary('posts'),
+    featureBoundary('books'),
     featureBoundary('dev'),
     featureBoundary('about'),
     featureBoundary('crossing-game'),

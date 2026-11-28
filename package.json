@@ -11,6 +11,7 @@
     "start": "next start",
     "app": "pnpm run build && pnpm run start",
     "watch": "tsc --watch",
+    "add:book": "node scripts/add-book.ts",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
     "format": "oxfmt .",

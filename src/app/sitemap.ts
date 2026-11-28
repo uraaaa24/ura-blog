@@ -15,6 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}/posts`
     },
     {
+      url: `${BASE_URL}/books`
+    },
+    {
       url: `${BASE_URL}/dev`
     },
     {
