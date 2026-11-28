@@ -14,7 +14,7 @@ describe('read posts', () => {
     markPostAsRead(POST_KEY)
     markPostAsRead(POST_KEY)
 
-    expect(JSON.parse(window.localStorage.getItem('gana-blog:read-posts') ?? '[]')).toEqual([
+    expect(JSON.parse(window.localStorage.getItem('ura-notes:read-posts') ?? '[]')).toEqual([
       POST_KEY
     ])
   })
@@ -30,7 +30,7 @@ describe('read posts', () => {
   })
 
   it('ignores malformed storage values', () => {
-    window.localStorage.setItem('gana-blog:read-posts', '{invalid json')
+    window.localStorage.setItem('ura-notes:read-posts', '{invalid json')
     const { result } = renderHook(() => useReadPostKeys())
 
     expect(result.current.size).toBe(0)

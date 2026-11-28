@@ -2,7 +2,5 @@
 
 import { createReadItemsStore } from '@/lib/read-items'
 
-const { markAsRead, useReadKeys } = createReadItemsStore('gana-blog:read-books')
-
-export const markBookAsRead = markAsRead
-export const useReadBookKeys = useReadKeys
+export const { markAsRead: markBookAsRead, useReadKeys: useReadBookKeys } =
+  createReadItemsStore('ura-notes:read-books')

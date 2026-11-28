@@ -35,7 +35,7 @@ describe('PostList', () => {
   })
 
   it('shows the dog-ear for a previously read post', () => {
-    window.localStorage.setItem('gana-blog:read-posts', JSON.stringify(['local:/posts/testing']))
+    window.localStorage.setItem('ura-notes:read-posts', JSON.stringify(['local:/posts/testing']))
 
     render(<PostList posts={[post]} />)
 
