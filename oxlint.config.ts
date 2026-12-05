@@ -1,5 +1,5 @@
-import { defineConfig } from 'oxlint'
 import type { OxlintOverride } from 'oxlint'
+import { defineConfig } from 'oxlint'
 
 const APP_LAYER = { group: ['@/app', '@/app/**'], message: 'Must not depend on the app layer.' }
 

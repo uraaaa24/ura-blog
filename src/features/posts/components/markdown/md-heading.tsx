@@ -1,5 +1,5 @@
-import { isValidElement } from 'react'
 import type { ReactNode } from 'react'
+import { isValidElement } from 'react'
 
 import { toHashHref, toHeadingId } from '@/lib/heading'
 

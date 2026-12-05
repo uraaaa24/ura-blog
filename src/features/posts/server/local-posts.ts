@@ -6,12 +6,12 @@ import { normalizeTitle, processContentImages } from '../utils/process-markdown'
 import { findLocalPostFile, getLocalPostFiles } from './local-post-files'
 import { formatDate, toValidDate } from '@/lib/date-utils'
 import { extractImageSrc } from '@/lib/emoji'
+import type { FrontmatterData } from '@/lib/frontmatter'
 import {
   getFrontmatterString,
   getFrontmatterStringArray,
   parseFrontmatter
 } from '@/lib/frontmatter'
-import type { FrontmatterData } from '@/lib/frontmatter'
 import { generateToc } from '@/lib/toc'
 
 const isVisiblePost = (published: unknown): boolean =>
